@@ -6,6 +6,8 @@ import { buttonVariants } from "@workspace/ui/components/shadcn-ui/button"
 import { cn } from "@workspace/ui/lib/utils"
 
 import { SearchButton } from "@/components/search/search-button"
+import { AppSidebar } from "@/components/shell/app-sidebar"
+import { BottomTabs } from "@/components/shell/bottom-tabs"
 import { Lang } from "@/components/shell/lang"
 import { LanguageToggle } from "@/components/shell/language-toggle"
 import { LogoMark } from "@/components/shell/logo-mark"
@@ -18,11 +20,12 @@ import { SITE } from "@/lib/site"
  * The app shell (spec 001, "The app shell"): the skip link, the top bar, the
  * page's one <main>, and the footer with the not-affiliated notice and the
  * credits. A Server Component; only the search, language and theme buttons
- * run in the browser. The footer starts where the top bar does.
+ * and the navigation run in the browser. The footer starts where the top
+ * bar does and runs the page's full width.
  *
- * The bottom tabs and the sidebar come with plan 003's navigation task,
- * the Dex their first item (spec 001, "The app shell"). The footer links to
- * `/about` and `/legal` in the page's language.
+ * Below 1024 px the bottom tabs carry the navigation; from 1024 px the
+ * sidebar does (spec 001's plan). Both read one list, the Dex its first
+ * item. The footer links to `/about` and `/legal` in the page's language.
  */
 async function AppShell({ children }: { children: React.ReactNode }) {
   const locale = await getLocale()
@@ -73,15 +76,27 @@ async function AppShell({ children }: { children: React.ReactNode }) {
           <ThemeToggle label={t("darkTheme")} />
         </div>
       </header>
-      {/* A column, so a page can fill the height above the footer. */}
-      <main
-        id="main"
-        tabIndex={-1}
-        className="flex flex-1 flex-col outline-none"
-      >
-        {children}
-      </main>
-      <footer className="border-t px-4 py-6 text-xs text-muted-foreground md:px-6">
+      {/* The row the sidebar and the page share from 1024 px; the sidebar
+          is before <main> in the page's order, where it sits visually. */}
+      <div className="flex flex-1">
+        <AppSidebar
+          locale={locale}
+          labels={{ dex: t("nav.dex") }}
+          mainNav={t("mainNav")}
+          toggleSidebar={t("toggleSidebar")}
+        />
+        {/* A column, so a page can fill the height above the footer. */}
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex min-w-0 flex-1 flex-col outline-none"
+        >
+          {children}
+        </main>
+      </div>
+      {/* The bottom padding the fixed tabs cover on a phone: their height
+          and the home indicator's inset, on top of the footer's own. */}
+      <footer className="border-t px-4 py-6 text-xs text-muted-foreground max-lg:pb-[calc(1.5rem_+_var(--sticky-bottom))] md:px-6">
         <div className="flex flex-col gap-2">
           <p>{footer("notice")}</p>
           <p>{footer("credits")}</p>
@@ -102,6 +117,12 @@ async function AppShell({ children }: { children: React.ReactNode }) {
           </ul>
         </div>
       </footer>
+      {/* Last in the page's order, where the fixed bar sits visually. */}
+      <BottomTabs
+        locale={locale}
+        labels={{ dex: t("nav.dex") }}
+        mainNav={t("mainNav")}
+      />
     </>
   )
 }

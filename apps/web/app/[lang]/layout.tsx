@@ -50,13 +50,16 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       lang={locale}
       dir={dir(locale)}
       suppressHydrationWarning
-      // The sticky top bar's height, which scroll padding keeps focus clear
-      // of (WCAG 2.4.11, spec 001 criterion 9), and a page's own sticky bar
-      // under it (`data-sticky-bar`, as tall as --sticky-bar: /dex's search
-      // and sort), both defined here once.
+      // The sticky bars' heights, which scroll padding keeps focus clear
+      // of (WCAG 2.4.11, spec 001 criterion 9): the top bar, a page's own
+      // sticky bar under it (`data-sticky-bar`, as tall as --sticky-bar:
+      // /dex's search and sort), and the bottom tabs below 1024 px — their
+      // height plus the phone home indicator's inset. A page that hides the
+      // bottom tabs (the draft room, spec 008) sets its own
+      // --sticky-bottom. All defined here once.
       className={cn(
         rootClassName,
-        "scroll-pt-(--sticky-top) [--sticky-bar:3.75rem] [--sticky-top:3.5rem] has-data-sticky-bar:scroll-pt-[calc(var(--sticky-top)+var(--sticky-bar))]"
+        "scroll-pt-(--sticky-top) scroll-pb-(--sticky-bottom) [--sticky-bar:3.75rem] [--sticky-bottom:0rem] [--sticky-top:3.5rem] has-data-sticky-bar:scroll-pt-[calc(var(--sticky-top)+var(--sticky-bar))] max-lg:[--sticky-bottom:calc(3.5rem_+_1px_+_env(safe-area-inset-bottom))]"
       )}
       style={fontStyle(locale)}
     >

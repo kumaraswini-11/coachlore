@@ -11,6 +11,8 @@ test("the shell, in tab order, from the keyboard alone", async ({
   // only; the keyboard path is proved in Chromium.
   test.skip(browserName === "webkit", "Tab skips links in WebKit")
 
+  // The default 1280 px viewport: the desktop shell, whose sidebar sits
+  // between the top bar and the content in the reading order.
   await page.goto("/en/about")
   const order = [
     page.getByRole("link", { name: "Skip to content" }),
@@ -18,14 +20,19 @@ test("the shell, in tab order, from the keyboard alone", async ({
     page.getByRole("button", { name: "Search…", exact: true }),
     page.getByRole("link", { name: "Read in हिन्दी" }),
     page.getByRole("button", { name: "Dark theme" }),
+    page.getByRole("navigation", { name: "Main" }).getByRole("link", {
+      name: "Dex",
+    }),
   ]
   for (const target of order) {
     await page.keyboard.press("Tab")
     await expect(target).toBeFocused()
   }
 
-  // The theme button: Space presses it, and focus stays on it.
+  // Back one stop to the theme button: Space presses it, focus stays on it.
+  await page.keyboard.press("Shift+Tab")
   const theme = order[4]!
+  await expect(theme).toBeFocused()
   const pressed = (await theme.getAttribute("aria-pressed")) === "true"
   await page.keyboard.press("Space")
   await expect(theme).toHaveAttribute("aria-pressed", String(!pressed))
