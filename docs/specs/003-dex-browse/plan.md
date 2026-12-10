@@ -233,8 +233,8 @@ None.
    its own `alt`). Done when: criteria 5, 6, 10, 11, 13 and 15 pass,
    `rtl.spec.ts` (spec 001) passes for these pages, and the owner's
    `/interface-review` passes.
-10. **Navigation, next** (the owner's call, 2026-10-22, from the UI audit:
-    nothing in the app linked to `/dex`). Spec 001's bottom tabs on a
+10. **Navigation** (done, 2026-12-10; the owner's call, 2026-10-22,
+    from the UI audit: nothing in the app linked to `/dex`). Spec 001's bottom tabs on a
     phone and sidebar from 1024 px, the Dex their first item, from the
     `shell.nav` messages already written; built before task 5. Done when:
     the owner has reviewed them on a phone and a desktop, and the shell's
