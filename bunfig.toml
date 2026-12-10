@@ -16,20 +16,11 @@ minimumReleaseAge = 1209600
 # form came in a later release), so every package listed must also be pinned
 # exactly, which keeps any other version out.
 minimumReleaseAgeExcludes = [
-  # Next.js 16.4.1 (2026-10-14) fixes GHSA-673q-mjm6-r5xr (RCE in `use cache`
-  # functions), GHSA-2464-fhr4-w9xw (RCE in the image optimizer with SVGs)
-  # and GHSA-p3m5-59mp-jv5r (DoS through Server Actions); 16.4.0 is affected.
-  # `next` is pinned exactly in apps/web, and pins these @next/* packages to
-  # its own version. Remove these entries from 2026-10-28, when 16.4.1 is 14
-  # days old.
-  "next",
-  "@next/env",
-  "@next/swc-darwin-arm64",
-  "@next/swc-darwin-x64",
-  "@next/swc-linux-arm64-gnu",
-  "@next/swc-linux-arm64-musl",
-  "@next/swc-linux-x64-gnu",
-  "@next/swc-linux-x64-musl",
-  "@next/swc-win32-arm64-msvc",
-  "@next/swc-win32-x64-msvc",
+  # cross-spawn 7.1.1 (2026-11-28) fixes GHSA-ghv9-86vm-4v8m (critical),
+  # GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f, command and argument
+  # injection on Windows; 7.0.6 is affected. It is transitive only (eslint,
+  # the shadcn CLI), so the exact pin is the `overrides` entry in
+  # package.json, which keeps any other version out. Remove this entry and
+  # the override from 2026-12-12, when 7.1.1 is 14 days old.
+  "cross-spawn",
 ]

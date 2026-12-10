@@ -34,13 +34,12 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # Known advisories in the lockfile, high and critical. Ignored, each with
-      # its reason and a date to look again:
-      # - GHSA-vfj7-8cjw-p6xm (braces, CVE-2026-93687): no patched release;
-      #   reached only through the shadcn CLI and eslint-config-next, with
-      #   patterns from this repository's own config, never from users.
-      #   Review on 2026-11-21. (bun audit matches the GHSA ID, not the CVE.)
-      - run: bun audit --audit-level=high --ignore=GHSA-vfj7-8cjw-p6xm
+      # Known advisories in the lockfile, high and critical. None today:
+      # GHSA-vfj7-8cjw-p6xm (braces) was withdrawn on 2026-10-23. An advisory
+      # that can't be fixed is ignored here with `--ignore=GHSA-…`, each with
+      # its reason and a date to look again. (bun audit matches the GHSA ID,
+      # not the CVE.)
+      - run: bun audit --audit-level=high
 
       - run: bun run lint
       - run: bun run typecheck
